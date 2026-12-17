@@ -19,9 +19,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - name: Install NDK and CMake
-        run: sdkmanager "cmake;3.22.1" "ndk;26.1.10909125"
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "cmake;3.22.1" "ndk;26.1.10909125"
       - name: Fetch whisper.cpp
         run: git clone --depth 1 --branch v1.7.5 https://github.com/ggml-org/whisper.cpp app/src/main/cpp/whisper.cpp
       - uses: gradle/actions/setup-gradle@v4
